@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="3 3 58 58" role="img" aria-label="Cituna">
+  <g stroke="#0b0c11" stroke-width="8" stroke-linecap="round" fill="none">
+    <path d="M43 32 L57 32"/>
+    <path d="M37.5 41.5 L40 45.9"/>
+    <path d="M26.5 41.5 L21 51.1"/>
+    <path d="M21 32 L18 32"/>
+    <path d="M26.5 22.5 L19.5 10.4"/>
+    <path d="M37.5 22.5 L41 16.4"/>
+  </g>
+  <circle cx="32" cy="32" r="7" fill="#ff5a3c"/>
+</svg>

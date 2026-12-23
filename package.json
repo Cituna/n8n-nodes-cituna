@@ -1,0 +1,66 @@
+{
+	"name": "n8n-nodes-cituna",
+	"version": "0.1.0",
+	"description": "Cituna nodes for n8n: see how ChatGPT, Gemini, Perplexity and other AI engines mention and cite your brand, and start workflows when a new scan finishes.",
+	"license": "MIT",
+	"homepage": "https://cituna.com/developers",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"cituna",
+		"ai-visibility",
+		"ai-search",
+		"aeo",
+		"geo",
+		"seo",
+		"chatgpt",
+		"perplexity",
+		"brand-monitoring"
+	],
+	"author": {
+		"name": "Cituna",
+		"email": "hello@cituna.com",
+		"url": "https://cituna.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Cituna/n8n-nodes-cituna.git"
+	},
+	"bugs": {
+		"url": "https://github.com/Cituna/n8n-nodes-cituna/issues"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"test": "n8n-node build && node --test \"test/*.test.mjs\"",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/CitunaApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/Cituna/Cituna.node.js",
+			"dist/nodes/CitunaTrigger/CitunaTrigger.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "1.7.4",
+		"eslint": "9.39.4",
+		"prettier": "3.8.3",
+		"release-it": "21.2.0",
+		"typescript": "5.9.3"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}

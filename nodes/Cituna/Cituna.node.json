@@ -1,0 +1,19 @@
+{
+	"node": "n8n-nodes-cituna.cituna",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Marketing & Content", "Analytics"],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://github.com/Cituna/n8n-nodes-cituna?tab=readme-ov-file#credentials"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://github.com/Cituna/n8n-nodes-cituna?tab=readme-ov-file"
+			}
+		]
+	},
+	"alias": ["AEO", "GEO", "SEO", "AI visibility", "ChatGPT", "citations"]
+}

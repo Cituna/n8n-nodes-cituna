@@ -1,0 +1,51 @@
+{
+	"name": "Send the next AI visibility fixes to Slack",
+	"nodes": [
+		{
+			"id": "1f0a5c1e-6a0e-4a53-9a0f-0d1a6d3b7c01",
+			"name": "Cituna Trigger",
+			"type": "n8n-nodes-cituna.citunaTrigger",
+			"typeVersion": 1,
+			"position": [0, 0],
+			"parameters": {
+				"pollTimes": { "item": [{ "mode": "everyHour" }] },
+				"event": "scanFinished",
+				"brand": { "__rl": true, "mode": "list", "value": "" }
+			}
+		},
+		{
+			"id": "1f0a5c1e-6a0e-4a53-9a0f-0d1a6d3b7c02",
+			"name": "Get Next Fixes",
+			"type": "n8n-nodes-cituna.cituna",
+			"typeVersion": 1,
+			"position": [220, 0],
+			"executeOnce": true,
+			"parameters": {
+				"resource": "gap",
+				"operation": "getAll",
+				"brand": { "__rl": true, "mode": "domain", "value": "={{ $json.domain }}" },
+				"limit": 5,
+				"filters": { "status": "todo" }
+			}
+		},
+		{
+			"id": "1f0a5c1e-6a0e-4a53-9a0f-0d1a6d3b7c03",
+			"name": "Send to Slack",
+			"type": "n8n-nodes-base.slack",
+			"typeVersion": 2.3,
+			"position": [440, 0],
+			"executeOnce": true,
+			"parameters": {
+				"select": "channel",
+				"channelId": { "__rl": true, "mode": "list", "value": "" },
+				"text": "=*{{ $('Cituna Trigger').last().json.domain }}* scored {{ $('Cituna Trigger').last().json.score }} in its latest AI visibility scan.\n\nWhat to fix next:\n{{ $input.all().map(({ json }) => `• ${json.title}`).join('\\n') }}",
+				"otherOptions": { "includeLinkToWorkflow": false }
+			}
+		}
+	],
+	"connections": {
+		"Cituna Trigger": { "main": [[{ "node": "Get Next Fixes", "type": "main", "index": 0 }]] },
+		"Get Next Fixes": { "main": [[{ "node": "Send to Slack", "type": "main", "index": 0 }]] }
+	},
+	"settings": { "executionOrder": "v1" }
+}

@@ -1,0 +1,45 @@
+# Publishes to npm when a version tag such as 0.1.0 is pushed. n8n verifies only packages
+# published this way: from a public repository, by GitHub Actions, with npm provenance.
+#
+# This repository is a published copy. Its source is a folder of Cituna's own repository,
+# so make changes there: the next release replaces what is here.
+name: Publish
+
+on:
+  push:
+    tags: ['*.*.*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # signs the provenance, and signs in to npm as a trusted publisher
+    steps:
+      - uses: actions/checkout@v5
+      # Node 24 ships an npm that can use trusted publishing. Release builds use no cache.
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Check that the tag matches package.json
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          [ "$VERSION" = "$GITHUB_REF_NAME" ] || { echo "::error::tag $GITHUB_REF_NAME, package.json $VERSION"; exit 1; }
+      - run: npm ci
+      - run: npm test
+      # Lints, builds and publishes. npm takes a trusted publisher only for a package that exists,
+      # so the first release needs an NPM_TOKEN secret. Delete it once the publisher is set.
+      - name: Publish
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -n "$NPM_TOKEN" ]; then npm config set //registry.npmjs.org/:_authToken "$NPM_TOKEN"; fi
+          npm run release
